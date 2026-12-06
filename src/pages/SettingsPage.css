@@ -45,6 +45,7 @@
 .st-c-name, .st-c-email { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .st-c-email { color: var(--app-mute); }
 .st-c-act { text-align: right; white-space: nowrap; }
+.st-link-slot { visibility: hidden; pointer-events: none; }
 .st-name { font-family: var(--app-font-serif); font-size: 14px; font-weight: 700; color: var(--app-navy); }
 .st-me { margin-left: 8px; font-size: 11px; color: var(--app-accent); border: 1px solid var(--app-accent); padding: 0 6px; line-height: 16px; display: inline-block; }
 .st-nopw { margin-left: 8px; font-size: 11px; color: var(--app-warn-ink); background: var(--app-warn-bg); border: 1px solid var(--app-warn-line); padding: 0 6px; line-height: 16px; display: inline-block; }

@@ -224,6 +224,9 @@ describe('SettingsPage', () => {
     const user = userEvent.setup();
     renderSettings();
     expect(screen.queryByRole('button', { name: '감독님 삭제' })).toBeNull();
+    // Your own row keeps an invisible slot where 삭제 would be, so its links line up with the other rows.
+    const ownActions = screen.getByRole('button', { name: /감독님.*비밀번호|비밀번호.*감독님/ }).parentElement!;
+    expect(ownActions.querySelector('[aria-hidden="true"].st-link-slot')).not.toBeNull();
     await user.click(screen.getByRole('button', { name: '열람자 삭제' }));
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText(/열람자\(viewer@test\.local\)/)).toBeInTheDocument();

@@ -206,7 +206,8 @@ export function MinistryCard({
           )}
         </h3>
         <div className={clsx('aw-msup', !supervisor && 'aw-msup--none')} onClick={(e) => e.stopPropagation()}>
-          {editable ? (
+          {/* With no presidency there is nothing to pick, unless a leftover supervisor still needs clearing. */}
+          {editable && (presidents.length > 0 || ministry.supervisorId) ? (
             <Menu>
               <Menu.Trigger>
                 <button

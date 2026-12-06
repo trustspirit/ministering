@@ -491,6 +491,21 @@
   /* The × is always visible; it replaces the headcount/household label on the card. */
   .aw .aw-x { opacity: 1; width: 28px; height: 28px; right: 2px; top: 2px; font-size: 16px; }
   .aw-mcard .aw-chip:has(.aw-x) .aw-cnt { visibility: hidden; }
+  /* Touch: the card's small text controls get a larger invisible hit area (about 40px tall) without changing the
+     look. Horizontal growth stays under half of the 8px gap so 공유 and ⋯ never overlap. */
+  .aw .aw-shr,
+  .aw .aw-menu,
+  .aw .aw-msup-btn,
+  .aw .aw-pres-edit { position: relative; }
+  .aw .aw-shr::after,
+  .aw .aw-menu::after,
+  .aw .aw-msup-btn::after,
+  .aw .aw-pres-edit::after { content: ''; position: absolute; inset: -12px -3px; }
+  .aw .aw-menu::after { inset: -13px -3px; }
+  /* 담당 sits right under the title (which toggles the card): grow mostly downward so the title keeps its taps. */
+  .aw .aw-msup-btn::after { inset: -3px -3px -16px; }
+  /* stays inside the 34px presidency bar */
+  .aw .aw-pres-edit::after { inset: -8px -3px; }
 }
 /* phone (< 820px): 14px text; the sub bar keeps the unit badge, the assigned count and the warnings (the number of
    companionships is on the 동반자 tab) */

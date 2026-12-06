@@ -209,7 +209,7 @@ export default function SettingsPage() {
                 >
                   {S.resetLink}
                 </button>
-                {u.user_id !== user?.id && (
+                {u.user_id !== user?.id ? (
                   <button
                     type="button"
                     className="st-link st-link--danger"
@@ -218,6 +218,11 @@ export default function SettingsPage() {
                   >
                     {S.delete}
                   </button>
+                ) : (
+                  // Holds 삭제's width on your own row so the right-aligned links line up with the other rows.
+                  <span className="st-link st-link-slot" aria-hidden="true">
+                    {S.delete}
+                  </span>
                 )}
               </div>
             </div>

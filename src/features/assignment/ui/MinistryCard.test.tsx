@@ -155,6 +155,17 @@ describe('MinistryCard', () => {
     expect(value.actions.setSupervisor).toHaveBeenCalledWith('g1', 'p1');
   });
 
+  it('shows 담당 없음 as plain text while the presidency is empty (nothing to pick)', () => {
+    renderCard({ presidencyIds: [] });
+    expect(screen.queryByRole('button', { name: /담당 회장단 선택/ })).toBeNull();
+    expect(screen.getByText('담당 없음')).toBeInTheDocument();
+  });
+
+  it('keeps the picker for a supervisor left over from an emptied presidency, so it can be cleared', () => {
+    renderCard({ presidencyIds: [], ministry: ministry({ supervisorId: 'p1' }) });
+    expect(screen.getByRole('button', { name: /담당 회장단 선택/ })).toBeInTheDocument();
+  });
+
   it('choosing 담당 없음 clears the supervisor', async () => {
     const value = renderCard({ ministry: ministry({ supervisorId: 'p1' }) });
     fireEvent.click(screen.getByRole('button', { name: /담당 회장단 선택/ }));
