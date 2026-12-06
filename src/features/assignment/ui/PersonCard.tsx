@@ -12,12 +12,15 @@ import { StatusMark, StatusText } from './StatusMark';
 export function PersonCard({
   member,
   role,
+  hit,
   onRemove,
   removeLabel = T.assign.unassign,
 }: {
   member: Member;
   /** The list or zone the card sits in; becomes the drag's `from`. */
   role: AssignRole;
+  /** Found by the board search: drawn highlighted. */
+  hit?: boolean;
   onRemove?: () => void;
   /** Accessible name of the × button; defaults to unassigning. */
   removeLabel?: string;
@@ -47,7 +50,7 @@ export function PersonCard({
 
   return (
     <div
-      className={clsx('aw-chip', selected && 'aw-chip--sel', dragging && 'aw-chip--dragging')}
+      className={clsx('aw-chip', selected && 'aw-chip--sel', hit && 'aw-chip--hit', dragging && 'aw-chip--dragging')}
       draggable={canEdit ? true : undefined}
       onDragStart={
         canEdit

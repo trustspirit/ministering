@@ -13,12 +13,15 @@ import { StatusMark, StatusText } from './StatusMark';
 export function HouseholdCard({
   household,
   members,
+  hit,
   onRemove,
   removeLabel = T.assign.unassign,
 }: {
   household: Household;
   /** The household's members, in any order. */
   members: Member[];
+  /** Found by the board search: drawn highlighted. */
+  hit?: boolean;
   onRemove?: () => void;
   /** Accessible name of the × button; defaults to unassigning. */
   removeLabel?: string;
@@ -50,7 +53,7 @@ export function HouseholdCard({
 
   return (
     <div
-      className={clsx('aw-chip', selected && 'aw-chip--sel', dragging && 'aw-chip--dragging')}
+      className={clsx('aw-chip', selected && 'aw-chip--sel', hit && 'aw-chip--hit', dragging && 'aw-chip--dragging')}
       draggable={canEdit ? true : undefined}
       onDragStart={
         canEdit

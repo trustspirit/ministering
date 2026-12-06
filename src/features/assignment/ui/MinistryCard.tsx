@@ -31,10 +31,16 @@ export function MinistryCard({
   ministry,
   org,
   canEdit,
+  hitRoles,
+  hitIds,
 }: {
   ministry: BoardMinistry;
   org: Organization;
   canEdit: boolean;
+  /** While the board is searched: the roles the found people hold here (담당 / 대상). */
+  hitRoles?: Set<AssignRole>;
+  /** While the board is searched: companion and recipient ids to highlight. */
+  hitIds?: Set<string>;
 }) {
   const workspace = useWorkspace();
   const { board, memberById, householdById, familyOf, actions } = workspace;
@@ -105,6 +111,7 @@ export function MinistryCard({
           pending && 'aw-mcard--pending',
         )}
         aria-label={label}
+        data-ministry-id={ministry.id}
         aria-busy={pending || undefined}
         onClick={(e) => {
           if ((e.target as HTMLElement).closest('.aw-chip')) setHot(ministry.id);
@@ -157,6 +164,12 @@ export function MinistryCard({
               onKeyDown={onActivateKey(() => toggleHot(ministry.id))}
             >
               {label}
+            </span>
+          )}
+          {hitRoles && (
+            <span className="aw-hits">
+              {hitRoles.has('companion') && <span className="aw-hit">{T.assign.hitCompanion}</span>}
+              {hitRoles.has('recipient') && <span className="aw-hit aw-hit--rcp">{T.assign.hitRecipient}</span>}
             </span>
           )}
           {editable && !editing && (
@@ -230,7 +243,13 @@ export function MinistryCard({
               ministry.companionIds.map((id) => {
                 const m = memberById.get(id);
                 return m ? (
-                  <PersonCard key={id} member={m} role="companion" onRemove={() => remove('companion', id)} />
+                  <PersonCard
+                    key={id}
+                    member={m}
+                    role="companion"
+                    hit={hitIds?.has(id)}
+                    onRemove={() => remove('companion', id)}
+                  />
                 ) : null;
               })
             )}
@@ -249,13 +268,20 @@ export function MinistryCard({
                       key={id}
                       household={h}
                       members={familyOf.get(id) ?? []}
+                      hit={hitIds?.has(id)}
                       onRemove={() => remove('recipient', id)}
                     />
                   ) : null;
                 }
                 const m = memberById.get(id);
                 return m ? (
-                  <PersonCard key={id} member={m} role="recipient" onRemove={() => remove('recipient', id)} />
+                  <PersonCard
+                    key={id}
+                    member={m}
+                    role="recipient"
+                    hit={hitIds?.has(id)}
+                    onRemove={() => remove('recipient', id)}
+                  />
                 ) : null;
               })
             )}

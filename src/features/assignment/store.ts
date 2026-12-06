@@ -29,15 +29,18 @@ export interface WorkspaceState {
   selected: Selection | null;
   hotMinistryId: string | null;
   search: string;
+  /** Name typed into the board's own search: narrows the board to the ministries of the people found. */
+  boardSearch: string;
   sideWidth: string;
   mobileTab: MobileTab;
   supervisorFilter: SupervisorFilter;
-  /** Switching organization clears the selection, the highlighted ministry and the supervisor filter. */
+  /** Switching organization clears the selection, the highlighted ministry, the supervisor filter and the board search. */
   setOrg: (org: Organization) => void;
   setSelected: (selected: Selection | null) => void;
   setHotMinistryId: (id: string | null) => void;
   toggleHotMinistry: (id: string) => void;
   setSearch: (search: string) => void;
+  setBoardSearch: (boardSearch: string) => void;
   /** Sets and persists the right column width. */
   setSideWidth: (width: string) => void;
   /** Sets the width without persisting it (while the resize bar is being dragged). */
@@ -53,15 +56,17 @@ export const useWorkspaceStore = create<WorkspaceState>((set) => ({
   selected: null,
   hotMinistryId: null,
   search: '',
+  boardSearch: '',
   sideWidth: readSideWidth(),
   mobileTab: 'board',
   supervisorFilter: null,
   setOrg: (org) =>
-    set((s) => (s.org === org ? s : { org, selected: null, hotMinistryId: null, supervisorFilter: null })),
+    set((s) => (s.org === org ? s : { org, selected: null, hotMinistryId: null, supervisorFilter: null, boardSearch: '' })),
   setSelected: (selected) => set({ selected }),
   setHotMinistryId: (hotMinistryId) => set({ hotMinistryId }),
   toggleHotMinistry: (id) => set((s) => ({ hotMinistryId: s.hotMinistryId === id ? null : id })),
   setSearch: (search) => set({ search }),
+  setBoardSearch: (boardSearch) => set({ boardSearch }),
   setSideWidth: (width) => {
     const sideWidth = parseSideWidth(width);
     try {
