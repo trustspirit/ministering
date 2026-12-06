@@ -12,15 +12,10 @@
   margin: 0 auto;
   background: var(--app-surface);
   border: 1px solid var(--app-rule);
-  padding: 0 24px 26px;
+  /* the same 4px navy rule that tops the app header */
+  border-top: 4px solid var(--app-navy);
+  padding: 22px 24px 26px;
 }
-.sp-band {
-  background: var(--app-navy);
-  margin: 0 -24px 18px;
-  padding: 18px 0;
-  text-align: center;
-}
-.sp-band img { height: 170px; width: auto; display: inline-block; vertical-align: top; }
 .sp h1, .sp h2 { font-family: var(--app-font-serif); font-weight: 700; color: var(--app-navy); }
 .sp h1 { margin: 0; font-size: 19px; line-height: 1.35; }
 .sp h2 { margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 2px solid var(--app-navy); font-size: 13px; }
@@ -44,6 +39,5 @@
 
 @media (max-width: 819.98px) {
   .sp { padding: 0; font-size: 14px; }
-  .sp article { border-left: 0; border-right: 0; padding: 0 16px 26px; min-height: 100vh; }
-  .sp-band { margin: 0 -16px 16px; }
+  .sp article { border-left: 0; border-right: 0; padding: 20px 16px 26px; min-height: 100vh; }
 }

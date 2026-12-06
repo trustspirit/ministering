@@ -42,7 +42,6 @@ export const T = {
   header: {
     logout: '로그아웃',
     logoAlt: '예수 그리스도 후기 성도 교회',
-    symbolAlt: '',
     navLabel: '주 메뉴',
     unknownRole: '알 수 없음',
     userMenu: '사용자 메뉴',

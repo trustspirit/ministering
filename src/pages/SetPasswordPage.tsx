@@ -95,9 +95,6 @@ export default function SetPasswordPage() {
   return (
     <main className="spw">
       <article>
-        <div className="spw-band">
-          <img src="/brand/church-symbol-ko-white.png" alt={T.header.logoAlt} />
-        </div>
         <h1>{S.title}</h1>
         {!link || rejected ? (
           <p className="spw-msg" role={rejected ? 'alert' : undefined}>

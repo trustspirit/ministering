@@ -123,9 +123,6 @@ export default function SharePage() {
   return (
     <main className="sp">
       <article>
-        <div className="sp-band">
-          <img src="/brand/church-symbol-ko-white.png" alt={T.header.logoAlt} />
-        </div>
         {body}
       </article>
     </main>

@@ -57,9 +57,6 @@ export default function AppHeader() {
 
   return (
     <header className="app-header">
-      <div className="app-symbol">
-        <img src="/brand/church-symbol-ko-white.png" alt={T.header.symbolAlt} />
-      </div>
       <img className="app-wordmark" src="/brand/church-wordmark-ko.svg" alt={T.header.logoAlt} />
       <div className="app-title">
         <h1>{APP_TITLE}</h1>

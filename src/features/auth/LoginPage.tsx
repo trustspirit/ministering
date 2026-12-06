@@ -36,9 +36,6 @@ export default function LoginPage() {
   return (
     <main className="lg">
       <article>
-        <div className="lg-band">
-          <img src="/brand/church-symbol-ko-white.png" alt={T.header.logoAlt} />
-        </div>
         <header className="lg-head">
           <h1>{T.login.title}</h1>
           {UNIT_NAME && <p>{UNIT_NAME}</p>}
