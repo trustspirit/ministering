@@ -69,6 +69,17 @@ DB 를 바꿀 때는 `supabase migration new <이름>` 으로 마이그레이션
 
 Vercel(프론트)과 Supabase Cloud(DB)를 씁니다. 순서와 환경변수는 [docs/deployment.md](docs/deployment.md) 에 있습니다.
 
+### 같은 Supabase 프로젝트를 쓰는 다른 페이지: 와드 성탄 영상 「그가 오시리라」
+
+이 프로젝트의 Supabase(`hqpnukjnylvyisrhovoo`)는 와드 성탄 영상 「그가 오시리라」의 배역표·녹음 페이지도 함께 씁니다
+(GitHub `trustspirit/nativity-animation` 의 `he-shall-come/`, 접속 설정은 그 폴더의 `src/supabase.js`).
+성역 편성 앱과는 관계없는 다음 항목들이 그 페이지 몫이며, 모두 `supabase/migrations/*nativity*.sql` 이 만듭니다.
+
+- 테이블 `public.nativity_readers`(배역표 이름), `public.nativity_takes`(줄·배역별 최신 녹음)
+- 저장소 버킷 `nativity-takes`(낭독자들의 실제 녹음 파일, 비공개)
+
+이 항목들을 지우거나 이름을 바꾸면 그 페이지가 멈추고 녹음이 사라집니다. 바꿀 때는 그 페이지와 함께 바꿉니다.
+
 ## 브랜드 자산
 
 `public/brand/` 의 교회 이름 로고(SVG)와 흰색 그리스도 상 상징(PNG)은 churchofjesuschrist.org 한국어 첫 화면 머리말에서 받은 것이며, 자르거나 색을 바꾸지 않고 남색 바탕 위에서만 씁니다.
